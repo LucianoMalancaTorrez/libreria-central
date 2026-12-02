@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:libreria/core/theme/app_theme.dart';
 
+// B1 · Widget reutilizable: se escribe una vez y se usa en cada acceso.
 class TarjetaAccion extends StatelessWidget {
   final IconData icono;
   final String titulo;

@@ -17,11 +17,14 @@ import 'package:libreria/presentation/catalogo/viewmodels/catalogo_view_model.da
 import 'package:libreria/presentation/escuelas/viewmodels/escuelas_view_model.dart';
 import 'package:libreria/presentation/eventos/viewmodels/club_view_model.dart';
 import 'package:libreria/presentation/favoritos/viewmodels/favoritos_view_model.dart';
+import 'package:libreria/presentation/favoritos/viewmodels/mi_lista_view_model.dart';
 import 'package:libreria/presentation/informacion/viewmodels/informacion_view_model.dart';
+import 'package:libreria/presentation/inicio/viewmodels/apertura_view_model.dart';
 
 import 'fakes.dart';
 
 void main() {
+  // C4 · Pruebas unitarias: prueban la lógica sola, sin pantalla.
   group('CatalogoViewModel', () {
     test('pasa por cargando y termina con los libros', () async {
       final viewModel = CatalogoViewModel(LibrosFalsos());
@@ -84,6 +87,64 @@ void main() {
       viewModel.dispose();
 
       await expectLater(carga, completes);
+    });
+  });
+
+  group('MiListaViewModel', () {
+    test(
+      'cruza los ids guardados con el catálogo y respeta el orden',
+      () async {
+        final favoritos = FavoritosViewModel(PreferenciasEnMemoria())
+          ..alternar('3')
+          ..alternar('1')
+          ..alternar('99');
+        final viewModel = MiListaViewModel(LibrosFalsos(), favoritos);
+        await viewModel.cargar();
+
+        expect(viewModel.libros.map((l) => l.id), ['3', '1']);
+
+        viewModel.destacar('1');
+        expect(viewModel.libros.map((l) => l.id), ['1', '3']);
+      },
+    );
+
+    test('quitar y deshacer devuelven el libro a su lugar', () async {
+      final favoritos = FavoritosViewModel(PreferenciasEnMemoria())
+        ..alternar('1')
+        ..alternar('2');
+      final viewModel = MiListaViewModel(LibrosFalsos(), favoritos);
+      await viewModel.cargar();
+
+      final posicion = viewModel.quitar('1');
+      expect(viewModel.libros.map((l) => l.id), ['2']);
+      viewModel.insertar(posicion, '1');
+      expect(viewModel.libros.map((l) => l.id), ['1', '2']);
+    });
+
+    test('avisa cuando la lista cambia desde otra pantalla', () async {
+      final favoritos = FavoritosViewModel(PreferenciasEnMemoria());
+      final viewModel = MiListaViewModel(LibrosFalsos(), favoritos);
+      await viewModel.cargar();
+      var avisos = 0;
+      viewModel.addListener(() => avisos++);
+
+      favoritos.alternar('2');
+
+      expect(avisos, 1);
+      expect(viewModel.libros.single.id, '2');
+    });
+  });
+
+  group('AperturaViewModel', () {
+    test('empieza con horarios habituales y toma los nuevos', () async {
+      final repositorio = InMemoryHorariosRepository();
+      final viewModel = AperturaViewModel(repositorio);
+      expect(viewModel.horarios, Horarios.habituales);
+
+      await viewModel.cargar();
+
+      expect(viewModel.error, isNull);
+      expect(viewModel.cargando, isFalse);
     });
   });
 

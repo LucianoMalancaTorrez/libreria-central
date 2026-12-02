@@ -9,6 +9,7 @@ class ZonaDestacar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // B3 · Destino del arrastre: al soltar, el libro queda primero.
     return DragTarget<String>(
       onAcceptWithDetails: (detalle) => alSoltar(detalle.data),
       builder: (context, candidatos, _) => AnimatedContainer(

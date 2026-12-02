@@ -14,6 +14,8 @@ import 'package:libreria/presentation/inicio/widgets/buscador_inicio.dart';
 import 'package:libreria/presentation/inicio/widgets/indicador_apertura.dart';
 import 'package:libreria/presentation/inicio/widgets/tarjeta_accion.dart';
 
+// B1 · Composición: la pantalla de inicio se arma con widgets chicos y repite
+// TarjetaAccion cambiando los datos.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.alAbrirCatalogo});
 

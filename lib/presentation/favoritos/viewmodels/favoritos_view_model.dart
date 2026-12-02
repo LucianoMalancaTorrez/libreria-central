@@ -3,6 +3,9 @@ import 'package:libreria/domain/repositories/preferencias_repository.dart';
 
 /// Lista "Quiero verlo en el local". No es un carrito: no hay precios ni
 /// compra, solo libros para preguntar en el mostrador.
+///
+/// B2 · ChangeNotifier: Mi lista la usan varias pantallas; avisa con
+/// notifyListeners y quienes escuchan se redibujan.
 class FavoritosViewModel extends ChangeNotifier {
   FavoritosViewModel(this._preferencias);
 

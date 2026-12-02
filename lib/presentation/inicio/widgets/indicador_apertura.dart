@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:libreria/app/dependencias.dart';
 import 'package:libreria/core/theme/app_theme.dart';
 import 'package:libreria/domain/logic/horario_comercial.dart';
-import 'package:libreria/domain/models/horario_atencion.dart';
+import 'package:libreria/presentation/inicio/viewmodels/apertura_view_model.dart';
 
 /// "Abierto ahora / Cerrado", actualizado solo mientras está en pantalla.
 class IndicadorApertura extends StatefulWidget {
@@ -17,11 +17,11 @@ class IndicadorApertura extends StatefulWidget {
 }
 
 class _IndicadorAperturaState extends State<IndicadorApertura> {
-  Horarios _horarios = Horarios.habituales;
-  StreamSubscription<Horarios>? _suscripcion;
+  AperturaViewModel? _viewModel;
   late final Timer _reloj;
   late final AppLifecycleListener _cicloDeVida;
 
+  // B2 · Corre una sola vez: crea el Timer y el listener del ciclo de vida.
   @override
   void initState() {
     super.initState();
@@ -30,38 +30,43 @@ class _IndicadorAperturaState extends State<IndicadorApertura> {
     // horarios otra vez y se recalcula.
     _cicloDeVida = AppLifecycleListener(
       onResume: () {
-        _escucharHorarios();
+        _viewModel?.cargar(silencioso: true);
         _refrescar();
       },
     );
   }
 
+  // B2 · Corre después de initState: acá se pide lo que depende del context,
+  // en este caso el repositorio de horarios.
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_suscripcion == null) _escucharHorarios();
-  }
-
-  void _escucharHorarios() {
-    _suscripcion?.cancel();
-    _suscripcion = Dependencias.of(context).horarios
-        .observarHorarios()
-        .listen((nuevos) => setState(() => _horarios = nuevos));
+    _viewModel ??= AperturaViewModel(Dependencias.of(context).horarios)
+      ..cargar();
   }
 
   void _refrescar() => setState(() {});
 
+  // B2 · Se libera todo lo creado: Timer, ViewModel (que cancela su
+  // suscripción) y listener. Sin esto habría fuga de memoria.
   @override
   void dispose() {
     _reloj.cancel();
-    _suscripcion?.cancel();
+    _viewModel?.dispose();
     _cicloDeVida.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final estado = estadoDelLocal(widget.reloj(), _horarios);
+    return ListenableBuilder(
+      listenable: _viewModel!,
+      builder: (context, _) => _indicador(context),
+    );
+  }
+
+  Widget _indicador(BuildContext context) {
+    final estado = estadoDelLocal(widget.reloj(), _viewModel!.horarios);
     final color = estado.abierto
         ? context.colores.bottleGreen
         : context.colores.leatherDeep;

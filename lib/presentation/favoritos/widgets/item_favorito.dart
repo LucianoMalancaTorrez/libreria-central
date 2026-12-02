@@ -18,6 +18,7 @@ class ItemFavorito extends StatelessWidget {
       height: 48,
       child: TapaLibro(libro: libro),
     );
+    // B3 · Deslizar para quitar un libro; se puede deshacer.
     return Dismissible(
       key: ValueKey('quitar-${libro.id}'),
       direction: DismissDirection.endToStart,
@@ -29,6 +30,7 @@ class ItemFavorito extends StatelessWidget {
         child: Icon(Icons.delete, color: context.colores.parchment),
       ),
       child: ListTile(
+        // B3 · La tapa se puede arrastrar.
         leading: Draggable<String>(
           data: libro.id,
           feedback: Material(color: Colors.transparent, child: tapa),
