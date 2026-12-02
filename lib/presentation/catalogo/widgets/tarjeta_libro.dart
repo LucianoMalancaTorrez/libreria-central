@@ -8,6 +8,7 @@ import 'package:libreria/presentation/catalogo/widgets/boton_favorito.dart';
 import 'package:libreria/presentation/catalogo/widgets/hoja_consulta.dart';
 import 'package:libreria/presentation/comun/tapa_libro.dart';
 
+// B3 · Navegación: apila la pantalla de detalle y le pasa el libro elegido.
 void abrirDetalle(BuildContext context, Libro libro) => Navigator.push(
   context,
   MaterialPageRoute(builder: (_) => LibroDetalleScreen(libro: libro)),
@@ -15,6 +16,8 @@ void abrirDetalle(BuildContext context, Libro libro) => Navigator.push(
 
 /// Gestos: un toque abre el detalle, dos toques lo suman a la lista y mantener
 /// presionado abre la consulta por WhatsApp.
+///
+/// B1 · Una tarjeta por libro: aísla cómo se ve y qué gestos acepta.
 class TarjetaLibro extends StatelessWidget {
   const TarjetaLibro({super.key, required this.libro});
 
@@ -27,6 +30,8 @@ class TarjetaLibro extends StatelessWidget {
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
+          // B3 · Gestos: un toque abre, doble toque guarda en Mi lista y
+          // mantener apretado consulta.
           onTap: () => abrirDetalle(context, libro),
           onDoubleTap: () =>
               Dependencias.of(context).favoritos.alternar(libro.id),

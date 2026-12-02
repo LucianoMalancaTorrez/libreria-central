@@ -21,10 +21,12 @@ Future<void> programarSincronizacion() async {
     // Versiones anteriores usaban workmanager para avisar los jueves.
     await gestor.cancelByUniqueName('revisar-club-lectura');
     await gestor.cancelByUniqueName('revisar-club-lectura-inicial');
+    // E2 · Tarea periódica cada 12 horas; Android decide el momento exacto.
     await gestor.registerPeriodicTask(
       _tarea,
       _tarea,
       frequency: const Duration(hours: 12),
+      // E2 · Restricción: solo se ejecuta si hay red.
       constraints: Constraints(networkType: NetworkType.connected),
     );
   } catch (e) {
@@ -43,6 +45,9 @@ Future<void> guardarCopia(
 
 /// Punto de entrada que Android ejecuta con la app cerrada, en otro Isolate:
 /// no ve las variables de la app y tiene que iniciar Firebase de nuevo.
+///
+/// E2 y D3 · La llama Android en otro Isolate, sin la memoria de la app;
+/// vm:entry-point evita que el compilador la borre.
 @pragma('vm:entry-point')
 void sincronizarEnSegundoPlano() {
   Workmanager().executeTask((tarea, datos) async {

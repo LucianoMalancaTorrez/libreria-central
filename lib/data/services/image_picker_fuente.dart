@@ -7,6 +7,7 @@ class ImagePickerFuente implements FuenteFotos {
 
   @override
   Future<Uint8List?> elegir(OrigenFoto origen) async {
+    // F1 · Cámara o galería; la foto se achica para que entre en la base.
     final archivo = await _selector.pickImage(
       source: origen == OrigenFoto.camara
           ? ImageSource.camera

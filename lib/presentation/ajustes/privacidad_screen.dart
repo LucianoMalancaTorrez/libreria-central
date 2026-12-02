@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:libreria/core/widgets/responsive_center.dart';
 
+// D1 · Explica a la persona qué datos y permisos usa la app.
 class PrivacidadScreen extends StatelessWidget {
   const PrivacidadScreen({super.key});
 

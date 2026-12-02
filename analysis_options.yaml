@@ -4,6 +4,7 @@ include: package:flutter_lints/flutter.yaml
 linter:
   rules:
     prefer_const_constructors: true
+    # C2: reglas de estilo que flutter analyze controla.
     prefer_single_quotes: true
     directives_ordering: true
     always_declare_return_types: true

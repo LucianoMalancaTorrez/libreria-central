@@ -1,8 +1,13 @@
 import 'package:libreria/domain/models/libro.dart';
 
 /// Contrato del catálogo, independiente de dónde estén guardados los datos.
+///
+/// C1 · Contrato en domain: dice qué se puede pedir, sin saber de dónde salen
+/// los datos.
 abstract class LibroRepository {
   /// Emite la lista completa cada vez que cambia.
+  ///
+  /// D3 · Stream: entrega la lista cada vez que cambia, no una sola vez.
   Stream<List<Libro>> observarLibros();
 }
 

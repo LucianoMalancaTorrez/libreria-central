@@ -22,6 +22,7 @@ class PrincipalScreen extends StatefulWidget {
 class _PrincipalScreenState extends State<PrincipalScreen> {
   int _indice = 0;
 
+  // B2 · setState: la pestaña elegida es estado de este único widget.
   void _irA(int indice) => setState(() => _indice = indice);
 
   @override
@@ -100,6 +101,8 @@ class _PrincipalScreenState extends State<PrincipalScreen> {
           : contenido,
       bottomNavigationBar: ancho
           ? null
+          // B3 y B4 · Barra inferior en pantallas angostas; en anchas va al
+          // costado.
           : NavigationBar(
               selectedIndex: _indice,
               onDestinationSelected: _irA,

@@ -85,8 +85,8 @@ Firestore porque Firebase Storage requiere un plan con tarjeta.
 
 - El catálogo es de ejemplo; no es el inventario real de Amelia.
 - El número de WhatsApp es de relleno (`lib/core/config/libreria_config.dart`).
-- Falta confirmar: usuario de Instagram, horario de verano de la mañana, fecha
-  del cambio de temporada y horario del club de lectura.
+- Falta confirmar con Amelia: si los sábados de verano abren y la fecha del
+  cambio de temporada.
 - Faltan las fotos del local.
 - El APK se firma con la clave de pruebas hasta crear la propia ([cómo](docs/FIRMA.md)).
 - Prueba de integración: `flutter test integration_test` con un celular conectado.

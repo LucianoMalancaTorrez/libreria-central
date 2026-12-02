@@ -28,6 +28,7 @@ Future<void> main() async {
     }
     if (const Politicas().sincronizarEnSegundoPlano) {
       // Sin await: no tiene que demorar el arranque.
+      // E2 · Se registra al arrancar, solo donde la política lo permite.
       unawaited(programarSincronizacion());
     }
     runApp(

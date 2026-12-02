@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:libreria/core/viewmodels/view_model.dart';
 
 /// Muestra "cargando", "error" o el contenido según el estado del ViewModel.
+///
+/// B1 y D2 · Dibuja cargando, error o contenido para no repetirlo en cada
+/// pantalla.
 class VistaEstado extends StatelessWidget {
   const VistaEstado({
     super.key,
@@ -19,6 +22,7 @@ class VistaEstado extends StatelessWidget {
     return ListenableBuilder(
       listenable: viewModel,
       builder: (context, _) {
+        // D2 · Estado 1: todavía esperando los datos.
         if (viewModel.cargando) {
           return const Center(child: CircularProgressIndicator());
         }

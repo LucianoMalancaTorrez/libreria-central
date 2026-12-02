@@ -2,6 +2,7 @@
     <!-- Necesario en la versión release para descargar tipografías y datos. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Avisos del club de lectura (Android 13 o superior pide confirmación). -->
+    <!-- B4 y D1: configuración propia de Android. Sin declarar el permiso no se pueden mostrar avisos. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <!-- Para volver a programar los avisos al reiniciar el celular. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
@@ -37,6 +38,7 @@
             android:name="flutterEmbedding"
             android:value="2" />
         <!-- Canal por defecto de las notificaciones push (Firebase). -->
+        <!-- E1: canal que usa Android para el push cuando la app está cerrada. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="novedades" />

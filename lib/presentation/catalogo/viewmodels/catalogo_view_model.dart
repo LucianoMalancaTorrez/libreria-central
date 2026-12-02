@@ -21,6 +21,8 @@ class FilaLibro extends FilaCatalogo {
   final Libro libro;
 }
 
+// C1 · ViewModel (MVVM): estado y lógica del catálogo, sin widgets ni
+// BuildContext.
 class CatalogoViewModel extends ViewModel {
   CatalogoViewModel(this._repositorio);
 

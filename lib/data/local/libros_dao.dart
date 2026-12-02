@@ -16,6 +16,7 @@ class LibrosDao {
     ),
   );
 
+  // F1 · SQLite: tabla con la copia del catálogo para usar sin conexión.
   static const sqlCrear = '''
     CREATE TABLE libros (
       id TEXT PRIMARY KEY,
@@ -34,6 +35,7 @@ class LibrosDao {
   /// Todo o nada: si algo falla, queda la copia anterior.
   Future<void> reemplazarTodos(List<Libro> libros) async {
     final db = await _db;
+    // F1 · Transacción: se reemplaza todo o no se cambia nada.
     await db.transaction((tx) async {
       await tx.delete('libros');
       final lote = tx.batch();

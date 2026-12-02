@@ -12,6 +12,9 @@ enum ResultadoRecordatorio {
 
 /// Lo que hacen las dos pestañas del club con los avisos. Las vistas solo
 /// muestran el resultado. No guarda estado: el interruptor vive en los ajustes.
+///
+/// C3 · Refactor: lógica extraída de las vistas del club, que antes llamaban
+/// al servicio.
 class ClubViewModel {
   ClubViewModel(this._avisos, {this.reloj = DateTime.now});
 

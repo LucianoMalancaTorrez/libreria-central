@@ -83,6 +83,8 @@ class ServicioAvisosDispositivo implements ServicioAvisos {
     return detalle?.notificationResponse?.payload;
   }
 
+  // D1 · El permiso se pide recién al activar la función, y se distingue
+  // negado de bloqueado.
   @override
   Future<ResultadoPermiso> pedirPermiso() async {
     final estado = await Permission.notification.request();
@@ -91,6 +93,8 @@ class ServicioAvisosDispositivo implements ServicioAvisos {
     return ResultadoPermiso.denegado;
   }
 
+  // E1 · Notificación local inmediata; también muestra el push cuando la app
+  // está abierta.
   @override
   Future<void> mostrar(
     String titulo,
@@ -124,6 +128,8 @@ class ServicioAvisosDispositivo implements ServicioAvisos {
     );
   }
 
+  // E1 · Notificación programada: la repite el sistema cada jueves, aunque la
+  // app esté cerrada.
   @override
   Future<void> programarSemanal(bool activa) async {
     if (!soportaSegundoPlano) return;

@@ -39,6 +39,7 @@ android {
         versionName = flutter.versionName
     }
 
+    // F2 · Firma del APK: sin clave propia se usa la de pruebas.
     signingConfigs {
         if (datosFirma.isNotEmpty()) {
             create("release") {

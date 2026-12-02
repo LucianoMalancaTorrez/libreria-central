@@ -37,6 +37,7 @@ class _LibreriaAppState extends State<LibreriaApp> {
     );
   }
 
+  // E1 · Abre la pantalla que indica el destino del aviso.
   void _abrir(String destino) {
     final Widget? pantalla = switch (destino) {
       destinoClub => const EventosScreen(),
@@ -67,6 +68,7 @@ class _LibreriaAppState extends State<LibreriaApp> {
         navigatorKey: _navegador,
         // El tema claro u oscuro sigue al del sistema.
         theme: AppTheme.light,
+        // E3 · Si el sistema pasa a modo oscuro, la app cambia de tema.
         darkTheme: AppTheme.dark,
         builder: (context, child) => ListenableBuilder(
           listenable: _servicios.ajustes,

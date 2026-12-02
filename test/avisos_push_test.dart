@@ -13,6 +13,8 @@ void main() {
     expect(destinoValido(null), isNull);
   });
 
+  // C4 · Un push falso emite un mensaje y se comprueba que salga como aviso
+  // local.
   test('con la app abierta, el push se muestra como aviso local', () async {
     final avisos = AvisosFalsos();
     final push = PushFalso();

@@ -8,6 +8,8 @@ import 'package:libreria/firebase_options.dart';
 class PushFirebase implements ServicioPush {
   FirebaseMessaging get _mensajes => FirebaseMessaging.instance;
 
+  // E1 · Push: el teléfono se suscribe al tema club, al que se envía desde la
+  // consola.
   @override
   Future<void> suscribir(bool activo) => activo
       ? _mensajes.subscribeToTopic('club')

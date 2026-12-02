@@ -32,6 +32,8 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
     super.initState();
     // Si el sistema cierra la app mientras está oculta, no se pierde nada.
     _cicloDeVida = AppLifecycleListener(
+      // E3 · Al ocultarse la app se guarda la búsqueda; al volver se refresca
+      // el catálogo.
       onHide: _guardarBusqueda,
       onResume: _viewModel.refrescar,
     );

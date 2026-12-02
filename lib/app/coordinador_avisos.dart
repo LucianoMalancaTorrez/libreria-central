@@ -14,6 +14,8 @@ class CoordinadorAvisos {
   final void Function(String destino) abrir;
   final _suscripciones = <StreamSubscription<Object?>>[];
 
+  // E1 · Escucha los toques y muestra como local el push que llega con la app
+  // abierta.
   void iniciar() {
     _suscripciones.addAll([
       _avisos.toques.listen(abrir),

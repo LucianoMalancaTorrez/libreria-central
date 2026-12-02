@@ -65,6 +65,7 @@ En iPhone se usa la web: se instala con Safari → Compartir → Agregar a inici
 | Dependencia global | La pantalla usaba `AppRepositories.libroRepository` | Inyección de dependencias | `Dependencias.of(context)` |
 | Capa que depende de lo que no debe | `core` importaba plugins y `domain` | Mover contrato e implementación | `domain/services` y `data/services` |
 | Vista que habla con un servicio | `pestana_avisos` llamaba a `avisos.mostrar` | Extraer ViewModel | `ClubViewModel` |
+| Vista que escucha un repositorio | `indicador_apertura` y `favoritos_screen` se suscribían a un Stream | Extraer ViewModel | `AperturaViewModel` y `MiListaViewModel` |
 
 Commits para mostrar:
 
@@ -79,5 +80,5 @@ reescribe. Desde `f1d6bf8` van separados.
 - Probar en un celular: push con destino, aviso semanal, sincronización.
 - Confirmar con Amelia: WhatsApp publicable, usuario de Instagram, sábados de
   verano.
-- Quedan vistas que escuchan un repositorio sin ViewModel:
-  `indicador_apertura.dart` y `favoritos_screen.dart`.
+- Ninguna vista escucha ya un repositorio: las dos que quedaban pasaron a
+  `AperturaViewModel` y `MiListaViewModel`.

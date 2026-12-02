@@ -1,6 +1,7 @@
 import 'package:libreria/domain/repositories/preferencias_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+// F1 · SharedPreferences: valores chicos como ajustes y Mi lista.
 class SharedPreferenciasRepository implements PreferenciasRepository {
   @override
   Future<List<String>> leerLista(String clave) async =>

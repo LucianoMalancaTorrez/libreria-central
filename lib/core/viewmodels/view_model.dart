@@ -14,6 +14,8 @@ abstract class ViewModel extends ChangeNotifier {
   bool get cargando => _cargando;
   String? get error => _error;
 
+  // C2 y D2 · Los tres estados en un solo lugar: pone cargando, intenta la
+  // tarea y en finally siempre apaga el cargando.
   @protected
   Future<void> ejecutar(
     Future<void> Function() tarea, {
@@ -58,6 +60,8 @@ abstract class ViewModel extends ChangeNotifier {
       _error = null;
       notifyListeners();
     }
+    // D3 · Se suscribe al Stream y guarda la suscripción para poder
+    // cancelarla.
     _suscripcion = datos.listen(
       (dato) {
         alRecibir(dato);
@@ -79,6 +83,7 @@ abstract class ViewModel extends ChangeNotifier {
     if (!_descartado) super.notifyListeners();
   }
 
+  // D3 · Cancela la suscripción: nadie queda escuchando una pantalla cerrada.
   @override
   void dispose() {
     _descartado = true;

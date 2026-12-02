@@ -13,6 +13,8 @@ import 'package:libreria/data/services/push_firebase.dart';
 import 'package:libreria/data/services/sin_push.dart';
 
 /// Arma los servicios conectados a la nube.
+///
+/// C1 · Único lugar que elige las implementaciones que usa la app.
 Servicios serviciosFirebase(FirebaseFirestore base, FirebaseAuth auth) {
   const politicas = Politicas();
   final respaldo = AssetLibroRepository();
@@ -20,6 +22,8 @@ Servicios serviciosFirebase(FirebaseFirestore base, FirebaseAuth auth) {
   final horarios = FirestoreHorariosRepository(base);
   return Servicios(
     libros: LibroRepositoryConRespaldo(
+      // D1 · La decisión la toma una política, no una pregunta por la
+      // plataforma.
       politicas.usarBaseLocal
           ? LibroRepositoryConCopiaLocal(nube, LibrosDao.enDispositivo())
           : nube,

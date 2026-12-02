@@ -89,6 +89,9 @@ class Servicios {
 }
 
 /// Entrega los [Servicios] a cualquier pantalla del árbol.
+///
+/// C1 · Inyección de dependencias: un InheritedWidget entrega los servicios a
+/// las pantallas.
 class Dependencias extends InheritedWidget {
   const Dependencias({
     super.key,

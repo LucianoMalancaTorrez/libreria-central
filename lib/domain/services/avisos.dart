@@ -15,6 +15,9 @@ String? destinoValido(Object? dato) => switch (dato) {
 
 /// Notificaciones locales y sus permisos, detrás de una interfaz para poder
 /// reemplazarla en los tests.
+///
+/// C3 · Refactor: este contrato estaba en core junto a su implementación; se
+/// separaron para respetar las capas.
 abstract class ServicioAvisos {
   bool get soportaSegundoPlano;
 

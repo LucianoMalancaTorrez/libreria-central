@@ -4,6 +4,8 @@ import 'package:libreria/domain/repositories/libro_repository.dart';
 
 /// Catálogo en Firestore. Solo entrega lo que viene de la nube: si falla,
 /// avisa con el error para que otra capa decida qué mostrar.
+///
+/// C1 · Implementación en data del contrato, usando Firestore.
 class FirestoreLibroRepository
     implements LibroRepository, CatalogoAdminRepository {
   FirestoreLibroRepository(this._base);
@@ -16,6 +18,8 @@ class FirestoreLibroRepository
   @override
   Stream<List<Libro>> observarLibros() => observarPublicados();
 
+  // D3 · snapshots es el Stream en vivo de Firestore: un cambio del panel
+  // llega solo.
   @override
   Stream<List<Libro>> observarPublicados() => _libros.snapshots().map(_aLibros);
 
@@ -27,6 +31,7 @@ class FirestoreLibroRepository
       [for (final doc in consulta.docs) Libro.fromJson(doc.data(), id: doc.id)]
         ..sort((a, b) => a.titulo.compareTo(b.titulo));
 
+  // F1 · Persistencia en la nube: crea el documento o reemplaza el existente.
   @override
   Future<void> guardar(Libro libro) => libro.id.isEmpty
       ? _libros.add(libro.toJson())

@@ -39,6 +39,8 @@ self.addEventListener('message', (evento) => {
   );
 });
 
+// B4 · Service worker de la PWA: primero la red y, si no hay, la copia
+// guardada.
 self.addEventListener('fetch', (evento) => {
   const pedido = evento.request;
   if (pedido.method !== 'GET' || !guardable(pedido.url)) return;

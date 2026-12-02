@@ -12,6 +12,7 @@ class OpenLibraryService implements InfoLibroService {
 
   @override
   Future<InfoExterna?> buscar(String titulo, String autor) async {
+    // F1 · API REST: pedido GET a Open Library; la respuesta llega en JSON.
     final uri = Uri.https('openlibrary.org', '/search.json', {
       'title': titulo,
       'author': autor,
@@ -20,6 +21,7 @@ class OpenLibraryService implements InfoLibroService {
     });
     final respuesta = await _cliente
         .get(uri)
+        // D2 · Límite de tiempo: si no responde en 10 segundos, es un error.
         .timeout(const Duration(seconds: 10));
     if (respuesta.statusCode != 200) {
       throw Exception('Open Library respondió ${respuesta.statusCode}');

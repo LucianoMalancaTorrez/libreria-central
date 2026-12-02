@@ -27,6 +27,7 @@ const librosDePrueba = [
   ),
 ];
 
+// C4 · Falso: cumple el mismo contrato que el repositorio real, sin Firebase.
 class LibrosFalsos implements LibroRepository {
   LibrosFalsos({this.falla = false});
   final bool falla;

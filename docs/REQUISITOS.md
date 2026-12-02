@@ -51,5 +51,9 @@ RF7 a RF9 los agregó el equipo; no los pidió la clienta.
 
 ## 5. Pendientes de confirmar con la clienta
 
-Número de WhatsApp, usuario de Instagram, horario de verano de la mañana, fecha
-del cambio de temporada, horario del club, listado de libros y fotos.
+Ya confirmados por Amelia: usuario de Instagram (`lalibreriadeamalia`), horario
+de verano (9:00 a 12:30 y 17:00 a 20:30) y horario del club de lectura (18:00).
+
+Siguen pendientes: permiso para publicar su número de WhatsApp (hoy hay uno de
+ejemplo), si los sábados de verano abren, fecha exacta del cambio de
+temporada, listado completo de libros y fotos del local.

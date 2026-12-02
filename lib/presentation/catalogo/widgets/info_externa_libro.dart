@@ -21,6 +21,8 @@ class _InfoExternaLibroState extends State<InfoExternaLibro> {
           .buscar(widget.libro.titulo, widget.libro.autor);
 
   // Primer lugar del ciclo de vida donde se puede usar el context heredado.
+  // B2 · Primer lugar del ciclo de vida donde conviene usar lo heredado del
+  // context: se pide la tapa.
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -28,6 +30,7 @@ class _InfoExternaLibroState extends State<InfoExternaLibro> {
   }
 
   // Si el mismo widget pasa a mostrar otro libro, se vuelve a pedir.
+  // B2 · El padre pasó datos nuevos: si cambió el libro, se pide otra tapa.
   @override
   void didUpdateWidget(InfoExternaLibro oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -38,6 +41,8 @@ class _InfoExternaLibroState extends State<InfoExternaLibro> {
 
   @override
   Widget build(BuildContext context) {
+    // D2 · FutureBuilder: redibuja según el pedido esté esperando, haya
+    // fallado o tenga datos.
     return FutureBuilder<InfoExterna?>(
       future: _pedido,
       builder: (context, snapshot) {

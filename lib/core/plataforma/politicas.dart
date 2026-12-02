@@ -1,6 +1,8 @@
 import 'package:libreria/core/plataforma/capacidades.dart';
 
 /// Qué DEBE hacer la app, con nombres del negocio.
+///
+/// D1 · Políticas: decide qué DEBE hacer la app, con nombres del negocio.
 class Politicas {
   const Politicas([this._capacidades = const Capacidades()]);
 

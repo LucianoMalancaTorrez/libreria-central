@@ -18,6 +18,7 @@ class _AvisoSinConexionState extends State<AvisoSinConexion> {
 
   @override
   Widget build(BuildContext context) {
+    // E3 · Evento de conectividad: muestra la franja cuando no hay red.
     return StreamBuilder<bool>(
       stream: _conexion,
       initialData: true,

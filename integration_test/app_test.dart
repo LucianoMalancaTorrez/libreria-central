@@ -8,6 +8,7 @@ import 'package:libreria/app/app.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
+  // C4 · Prueba de integración: recorre la app entera en un dispositivo.
   testWidgets('guardar un libro y verlo en Mi lista', (tester) async {
     await tester.pumpWidget(const LibreriaApp());
     await tester.pumpAndSettle();

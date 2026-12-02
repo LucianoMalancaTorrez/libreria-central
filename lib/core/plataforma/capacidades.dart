@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 
 /// Qué PUEDE hacer el dispositivo. No decide qué conviene mostrar.
+///
+/// D1 · Capacidades: solo responde qué PUEDE hacer el dispositivo.
 class Capacidades {
   const Capacidades();
 

@@ -7,5 +7,6 @@ Stream<bool> estadoConexion() async* {
       !r.contains(ConnectivityResult.none);
 
   yield hayRed(await conectividad.checkConnectivity());
+  // E3 y D3 · Stream del sistema que avisa cada cambio de conexión.
   yield* conectividad.onConnectivityChanged.map(hayRed);
 }
